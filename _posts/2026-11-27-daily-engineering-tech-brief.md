@@ -3,6 +3,7 @@ layout: post
 read_time: true
 show_date: true
 title: "Daily Engineering Tech Brief: Nov 27, 2026"
+permalink: /daily-engineering-tech-brief-2026-11-27.html
 date: 2026-11-27 06:00:00 +0900
 description: "양자화학(VQE 계열), 신뢰성해석, 공학용 머신러닝, FE 대리모델 쪽에서 이번 주 눈에 띈 논문과 소식 정리."
 img: posts/20260114/quantum-computing.jpg

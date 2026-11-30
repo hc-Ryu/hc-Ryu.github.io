@@ -3,6 +3,7 @@ layout: post
 read_time: true
 show_date: true
 title: "Daily Engineering Tech Brief: Nov 30, 2026"
+permalink: /daily-engineering-tech-brief-2026-11-30.html
 date: 2026-11-30 06:00:00 +0900
 description: "HI-VQE의 철-황 클러스터 결과와 v2 갱신, 스핀 적응 상태 준비, 여기 상태 계산, 그리고 GP 대리모델 기반 강건 최적화 논문을 메모한 글."
 img: posts/20260114/quantum-computing.jpg

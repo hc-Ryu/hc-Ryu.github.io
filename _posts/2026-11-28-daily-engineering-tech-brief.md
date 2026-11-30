@@ -3,6 +3,7 @@ layout: post
 read_time: true
 show_date: true
 title: "Daily Engineering Tech Brief: Nov 28, 2026"
+permalink: /daily-engineering-tech-brief-2026-11-28.html
 date: 2026-11-28 06:00:00 +0900
 description: "결함허용 양자화학의 경제성을 따진 논문 하나와, 지난번에 다룬 논문들의 갱신 여부를 정리한 메모."
 img: posts/20260114/quantum-computing.jpg

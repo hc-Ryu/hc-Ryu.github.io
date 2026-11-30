@@ -25,6 +25,46 @@
     
       
   {
+  "tag" : "FEM",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-27.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "Gaussian process",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-30.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "HI-VQE",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-30.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "Kriging",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-27.html"
+      
+    ]
+  } ,
+    
+      
+  {
   "tag" : "QT",
   "posts" : [
       
@@ -41,6 +81,36 @@
       "./QT-Exodus4-2.html",
       
       "./QT-Mattew28.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "T gate",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-29.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "Trotter",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-29.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "VQE",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-27.html"
       
     ]
   } ,
@@ -99,6 +169,22 @@
     
       
   {
+  "tag" : "daily brief",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-30.html",
+      
+      "./daily-engineering-tech-brief-2026-11-29.html",
+      
+      "./daily-engineering-tech-brief-2026-11-28.html",
+      
+      "./daily-engineering-tech-brief-2026-11-27.html"
+      
+    ]
+  } ,
+    
+      
+  {
   "tag" : "deep Neural networks",
   "posts" : [
       
@@ -109,10 +195,30 @@
     
       
   {
+  "tag" : "excited states",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-30.html"
+      
+    ]
+  } ,
+    
+      
+  {
   "tag" : "general blogging",
   "posts" : [
       
       "./starting-the-adventure.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "iron-sulfur cluster",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-30.html"
       
     ]
   } ,
@@ -143,6 +249,16 @@
       "./ML-Library-from-scratch.html",
       
       "./single-neuron-perceptron.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "modal analysis",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-27.html"
       
     ]
   } ,
@@ -199,12 +315,46 @@
     
       
   {
+  "tag" : "quantum chemistry",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-30.html",
+      
+      "./daily-engineering-tech-brief-2026-11-29.html",
+      
+      "./daily-engineering-tech-brief-2026-11-28.html"
+      
+    ]
+  } ,
+    
+      
+  {
   "tag" : "quantum computing",
   "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-30.html",
+      
+      "./daily-engineering-tech-brief-2026-11-29.html",
+      
+      "./daily-engineering-tech-brief-2026-11-28.html",
+      
+      "./daily-engineering-tech-brief-2026-11-27.html",
       
       "./qae2-cal-mean-and-var.html",
       
       "./paper-review-Quantum-mapping-algorithm-for-structural-non-probabilistic-reliability-optimization.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "quantum phase estimation",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-29.html",
+      
+      "./daily-engineering-tech-brief-2026-11-28.html"
       
     ]
   } ,
@@ -221,10 +371,60 @@
     
       
   {
+  "tag" : "reliability analysis",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-27.html"
+      
+    ]
+  } ,
+    
+      
+  {
   "tag" : "reliablity based design optimization",
   "posts" : [
       
       "./paper-review-Quantum-mapping-algorithm-for-structural-non-probabilistic-reliability-optimization.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "resource estimation",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-28.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "robust optimization",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-30.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "selected CI",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-28.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "surrogate model",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-27.html"
       
     ]
   } ,
@@ -245,6 +445,16 @@
   "posts" : [
       
       "./paper-review-Quantum-mapping-algorithm-for-structural-non-probabilistic-reliability-optimization.html"
+      
+    ]
+  } ,
+    
+      
+  {
+  "tag" : "workflow",
+  "posts" : [
+      
+      "./daily-engineering-tech-brief-2026-11-29.html"
       
     ]
   } 

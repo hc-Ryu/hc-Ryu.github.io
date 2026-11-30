@@ -3,6 +3,7 @@ layout: post
 read_time: true
 show_date: true
 title: "Daily Engineering Tech Brief: Nov 29, 2026"
+permalink: /daily-engineering-tech-brief-2026-11-29.html
 date: 2026-11-29 06:00:00 +0900
 description: "양자화학 쪽에서 Trotter 곱 공식의 T 게이트 비용을 줄인 논문과 양자화학 워크플로 계층 논문 두 편을 메모한 글."
 img: posts/20260114/quantum-computing.jpg
