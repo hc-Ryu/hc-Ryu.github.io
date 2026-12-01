@@ -1,4 +1,62 @@
-<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-11-30T11:47:51+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Waymaker</title><subtitle>Artificial Intelligence trends and concepts made easy.</subtitle><author><name>Hoechang Ryu</name></author><entry><title type="html">Daily Engineering Tech Brief: Nov 30, 2026</title><link href="http://localhost:4000/daily-engineering-tech-brief-2026-11-30.html" rel="alternate" type="text/html" title="Daily Engineering Tech Brief: Nov 30, 2026" /><published>2026-11-30T06:00:00+09:00</published><updated>2026-11-30T06:00:00+09:00</updated><id>http://localhost:4000/daily-engineering-tech-brief</id><content type="html" xml:base="http://localhost:4000/daily-engineering-tech-brief-2026-11-30.html"><![CDATA[<style>.header-page h1.page-title{font-size:2.4rem;line-height:1.25}@media only screen and (max-width:480px){.header-page h1.page-title{font-size:1.7rem}}</style>
+<?xml version="1.0" encoding="utf-8"?><feed xmlns="http://www.w3.org/2005/Atom" ><generator uri="https://jekyllrb.com/" version="4.4.1">Jekyll</generator><link href="http://localhost:4000/feed.xml" rel="self" type="application/atom+xml" /><link href="http://localhost:4000/" rel="alternate" type="text/html" /><updated>2026-12-01T11:22:48+09:00</updated><id>http://localhost:4000/feed.xml</id><title type="html">Waymaker</title><subtitle>Artificial Intelligence trends and concepts made easy.</subtitle><author><name>Hoechang Ryu</name></author><entry><title type="html">Daily Engineering Tech Brief: Dec 1, 2026</title><link href="http://localhost:4000/daily-engineering-tech-brief-2026-12-01.html" rel="alternate" type="text/html" title="Daily Engineering Tech Brief: Dec 1, 2026" /><published>2026-12-01T06:00:00+09:00</published><updated>2026-12-01T06:00:00+09:00</updated><id>http://localhost:4000/daily-engineering-tech-brief</id><content type="html" xml:base="http://localhost:4000/daily-engineering-tech-brief-2026-12-01.html"><![CDATA[<style>.header-page h1.page-title{font-size:2.4rem;line-height:1.25}@media only screen and (max-width:480px){.header-page h1.page-title{font-size:1.7rem}}</style>
+
+<h2 id="intro">들어가며</h2>
+
+<p>오늘은 부분공간 대각화 쪽이 중심이다. 샘플 기반 양자 대각화(SQD)를 DMRG와 묶은 논문과, SQD의 파라미터를 머신러닝으로 고르려는 논문을 읽었다. 둘 다 HI-VQE의 부분공간 선택과 측정 비용을 생각할 때 비교 대상이 된다. 공학 쪽으로는 판재 성형 FE를 대신하는 신경 연산자 논문 한 편이 있다. UQ와 신뢰성 쪽은 후보 한 편이 arXiv 접속 제한으로 열리지 않아 이번에도 기록하지 못했다.</p>
+
+<p>arXiv 논문은 모두 프리프린트라 아직 심사를 거치지 않았다. 아래 논문들은 arXiv 초록 페이지까지만 읽었고 본문은 읽지 못했다.</p>
+
+<h2 id="quantum">양자컴퓨팅 · 양자화학</h2>
+
+<h3 id="sqdmrg">DMRG로 SQD의 부분공간을 푸는 SqDMRG</h3>
+
+<p><small>Sugimoto, Shirakawa, Kawashima, Itoko, Yunoki · arXiv:2611.05975 · 2026.11.05 공개(v1) · <a href="https://arxiv.org/abs/2611.05975">원문</a></small></p>
+
+<p>SQD는 양자 컴퓨터에서 뽑은 비트열로 슬레이터 행렬식 집합을 만들고, 그 부분공간에서 해밀토니안을 대각화한다. 문제는 샘플이 늘수록 부분공간이 커져 정확 대각화가 어려워진다는 점이다. 저자들이 제안한 SqDMRG는 샘플에서 나온 행렬식 공간을 조각(fragment) 공간들의 곱으로 확장한 다음, 그 곱공간에서 DMRG로 푼다. 벤젠 5량체와 10량체 클러스터에서 고전 참조 샘플로 시험했고, 5량체는 IBM Quantum Nighthawk r2 프로세서의 양자 샘플로도 돌렸다고 한다. 저자들은 직접 대각화보다 훨씬 적은 구성으로 1 kcal/mol 이하의 정확도를 얻었다고 보고한다. 구체적인 구성 수와 에너지 오차는 초록만으로는 알 수 없다.</p>
+
+<p>곱공간으로 확장하면 변분 에너지는 좋아지지만, 그 이득이 양자 샘플에서 오는지 DMRG 쪽에서 오는지 분리해서 봐야 한다. 양자 샘플이 고전 샘플보다 나은 점을 보여 주는 대조 실험이 있는지가 핵심이다. HI-VQE-gPCE 관점에서는 부분공간을 어떻게 고르고 푸느냐가 그대로 겹치는 질문이라, 본문에서 고전 후처리 비용을 확인하고 싶다.</p>
+
+<p><small>중요도 중간 · 연구 관련성 중간~높음 (부분공간 구성과 고전 후처리, 수치는 저자 보고)</small></p>
+
+<h3 id="sqd-ml-params">SQD 파라미터를 머신러닝으로 미리 고르기</h3>
+
+<p><small>Grabocka, Christofidellis, Zipoli 외 5인 · arXiv:2611.18307 · 2026.11.13 공개, 11.25 v2 · <a href="https://doi.org/10.48550/arXiv.2611.18307">DOI</a> · <a href="https://arxiv.org/abs/2611.18307">원문</a></small></p>
+
+<p>SQD의 정확도와 실행 시간은 부분공간 차원, 시간 간격, 고정된 샘플 예산을 회로에 어떻게 나누느냐에 달려 있는데, 이를 고르는 정식 방법이 없다. 저자들은 해밀토니안과 후보 설정을 받아 오차와 실행 시간을 예측하는 “오라클” 모델을 학습한다. 조절 가능한 스펙트럼을 가진 합성 해밀토니안에서 SKQD용 설정 순위를 예측했고 스피어만 순위상관이 오차 0.969, 실행 시간 0.905라고 보고한다. 20~50 큐비트의 분자 50개로 확장해서 회귀 모델로 오차와 시간을 예측하고, 양자 하드웨어 SqDRIFT 600회 실행으로 화학적 정확도(1.6 mHa)에 도달할 설정인지 분류한다. 분자 단위 분류의 균형 정확도는 분포 안에서 61.8%이고, 더 큰 분자 5개를 따로 뺀 시험에서는 100%라고 한다.</p>
+
+<p>61.8%는 높다고 하기 어렵고, 5개 분자의 100%는 표본이 너무 작다. 그래서 실용성은 아직 판단하기 이르다. 그래도 측정 비용을 실행 전에 예측하려는 접근은 HI-VQE에서 샷 수와 부분공간 차원을 정하는 일에 그대로 옮겨 볼 만하다. 이 논문은 v2로 갱신된 상태다. v1과 v2의 차이는 확인하지 못했다.</p>
+
+<p><small>중요도 중간 · 연구 관련성 중간 (측정 비용 예측, 수치는 저자 보고)</small></p>
+
+<h2 id="uq">UQ · 신뢰성 · 설계최적화</h2>
+
+<p>읽고 확인한 새 논문은 없다. 폴리노미얼 카오스 예측구간(conformal) 쪽 후보 한 편은 arXiv 접속 제한으로 초록을 열지 못해 기록하지 않았다.</p>
+
+<h2 id="ml">공학용 머신러닝</h2>
+
+<p>읽고 확인한 새 논문은 없다. 판재 성형 신경 연산자 논문은 아래 CAE 항목에 넣었다.</p>
+
+<h2 id="cae">공학 시뮬레이션 · CAE</h2>
+
+<h3 id="bilogo">판재 성형 신경 연산자에서 국부 응답이 뭉개지는 문제를 줄인 BiLoGo</h3>
+
+<p><small>Zhao, Li, Zhou, Pfaff, Li · arXiv:2611.09621 · 2026.11.09 공개(v1) · <a href="https://arxiv.org/abs/2611.09621">원문</a></small></p>
+
+<p>판재 성형 FE는 비싸서 학습 기반 시뮬레이터로 대체하는데, 트랜스포머 기반 신경 연산자는 곡률이 급한 모서리나 리브 근처의 얇아짐 같은 국부 응답을 평활화한다. BiLoGo는 노드-요소 양방향 GraphSAGE를 이분 그래프 위에서 돌려 각 물리량을 보간 없이 원래 FE 요소에서 예측하고, 블랭크 변형과 금형 접촉을 따로 토큰으로 다루는 이중 스트림 트랜스포머 연산자와 게이트 잔차 융합을 결합한다. 저자들은 돔 냉간 성형 한 건과 모서리형 열간 스탬핑 두 건(리브 포함)에서 얇아짐 오차가 가장 낮았다고 보고한다. 리브 근처 평활화 지수는 트랜스포머 연산자의 0.41~0.56에서 0.94로 올랐고, 계층형 그래프 모델 대비 평균 위치 오차가 8.3~15.5% 줄며 학습 메모리는 66~69% 적다고 한다.</p>
+
+<p>세 가지 형상에서의 결과이고 일반화 범위는 초록으로는 알 수 없다. 접촉을 토큰으로 분리해 다루는 구조가 눈에 띄는데, 접촉 해석 대리모델에서 국부 응답을 살리는 문제는 내 기계 시스템 FEM 작업과도 닿아 있다. 입력 불확실성을 얹은 UQ에서는 이런 국부 오차가 꼬리 확률에 크게 영향을 줄 수 있어 눈여겨볼 만하다.</p>
+
+<p><small>중요도 중간 · 연구 관련성 중간 (접촉 포함 FE 대리모델, 수치는 저자 보고)</small></p>
+
+<p>지난번에 다룬 에너지 노름 FE 응력 대리모델 논문(arXiv:2611.14574)은 이번에 다시 확인했을 때 v1 그대로였다.</p>
+
+<h2 id="next">다음에 볼 것</h2>
+
+<ul>
+  <li>SqDMRG와 SQD 파라미터 선택 논문의 본문, 특히 고전 후처리 비용과 v1에서 v2로 바뀐 내용</li>
+  <li>접속 제한으로 열지 못한 폴리노미얼 카오스 예측구간 논문(arXiv:2611.09579)</li>
+  <li>HI-VQE arXiv:2601.06935 본문</li>
+</ul>]]></content><author><name>Hoechang Ryu</name></author><category term="daily brief" /><category term="daily brief" /><category term="quantum computing" /><category term="sample-based quantum diagonalization" /><category term="quantum chemistry" /><category term="neural operator" /><category term="sheet forming" /><category term="FEM" /><summary type="html"><![CDATA[SQD 계열 양자 대각화 논문 두 편(DMRG 결합, 머신러닝 파라미터 선택)과 판재 성형 신경 연산자 논문을 메모한 글.]]></summary></entry><entry><title type="html">Daily Engineering Tech Brief: Nov 30, 2026</title><link href="http://localhost:4000/daily-engineering-tech-brief-2026-11-30.html" rel="alternate" type="text/html" title="Daily Engineering Tech Brief: Nov 30, 2026" /><published>2026-11-30T06:00:00+09:00</published><updated>2026-11-30T06:00:00+09:00</updated><id>http://localhost:4000/daily-engineering-tech-brief</id><content type="html" xml:base="http://localhost:4000/daily-engineering-tech-brief-2026-11-30.html"><![CDATA[<style>.header-page h1.page-title{font-size:2.4rem;line-height:1.25}@media only screen and (max-width:480px){.header-page h1.page-title{font-size:1.7rem}}</style>
 
 <h2 id="intro">들어가며</h2>
 
@@ -307,8 +365,4 @@
   <p> 그러자 모세는 여호와께 다시 돌아가서 이렇게 부르짖었다. “여호와여, 어째서 이 백성에게 이런 어려움을 주셨습니까? 무엇 때문에 나를 보내셨습니까? 내가 바로에게 가서 주의 이름으로 말한 그때부터 그가 더욱 이 백성을 학대하는데도 주께서는 주의 백성을 전혀 구해 주지 않으셨습니다."</p>
   <cite>— 출애굽기 5:22-23 KLB</cite>
 </blockquote>
-<p>모세와 아론이 여호와의 말씀대로 바로에게 가서 주님의 뜻대로 광야에서 3일간 희생제물을 드릴 수 있도록 허락할 것을 말했습니다. 하지만 바로는 마음이 완고해져 오히려 이스라엘 백성들을 더욱 혹독하게 다루었습니다. 이로 인해 이스라엘 백성들은 모세를 원망하였습니다. 하나님의 뜻대로 순종하였지만 오히려 고난이 찾아왔습니다. 모세는 이러한 상황에서 솔직하게 그 상황을 하나님께 구하였습니다. 기쁨이든 찬양이든 원망이든 모든 상황 속에서 솔직하게 하나님께 구하고 하나님과 교제할 것을 묵상합니다. 그 때에 하나님과의 관계가 회복되고 진정한 하나님의 크고 선하신 뜻을 발견하고 그 신실하신 약속을 믿으며 나아가게 될 것을 소망합니다.</p>]]></content><author><name>Hoechang Ryu</name></author><category term="QT" /><category term="QT" /><category term="Bible" /><summary type="html"><![CDATA[Moses tells Pharaoh to allow the Israelites to go out into the wilderness]]></summary></entry><entry><title type="html">2026-05-07 QT (Exodus 4:17-31)</title><link href="http://localhost:4000/QT-Exodus4-2.html" rel="alternate" type="text/html" title="2026-05-07 QT (Exodus 4:17-31)" /><published>2026-05-07T00:00:00+09:00</published><updated>2026-05-07T00:00:00+09:00</updated><id>http://localhost:4000/QT-Exodus4-2</id><content type="html" xml:base="http://localhost:4000/QT-Exodus4-2.html"><![CDATA[<blockquote>
-  <p> 여호와께서 모세에게 이르시되 네가 애굽으로 돌아가거든 내가 네 손에 준 이적을 바로 앞에서 다 행하라 그러나 내가 그의 마음을 강퍅케 한즉 그가 백성을 놓지 아니하리니</p>
-  <cite>— 출애굽기 4:21 KRV</cite>
-</blockquote>
-<p>여호와 하나님께서는 모세에게 하나님께서 주신 이적을 바로 앞에서 다 행하라고 말씀하셨습니다. 하나도 행하기 힘든 이적이 모두 다 행하여 이루어질 것을 믿기 힘들 것입니다. 만일 바로 앞에서 잘못된다면 목숨을 잃을 수도 있습니다. 이런 상황에서 나는 어떻게 하였을지 생각해보게 됩니다. 삶을 살아갈 때도 이러한 상황이 항상 찾아옵니다. 하지만 삶의 모든 순간에서 나의 능력이 아니라 하나님의 능력을 구함으로 그 약속을 믿음으로 나아간다면 반드시 불가능한 상확속에서 반전시키고 역사하시는 하나님의 놀라운 능력을 경험할 것을 믿습니다.</p>]]></content><author><name>Hoechang Ryu</name></author><category term="QT" /><category term="QT" /><category term="Bible" /><summary type="html"><![CDATA[Moses returned to Egypt at God's command]]></summary></entry></feed>
+<p>모세와 아론이 여호와의 말씀대로 바로에게 가서 주님의 뜻대로 광야에서 3일간 희생제물을 드릴 수 있도록 허락할 것을 말했습니다. 하지만 바로는 마음이 완고해져 오히려 이스라엘 백성들을 더욱 혹독하게 다루었습니다. 이로 인해 이스라엘 백성들은 모세를 원망하였습니다. 하나님의 뜻대로 순종하였지만 오히려 고난이 찾아왔습니다. 모세는 이러한 상황에서 솔직하게 그 상황을 하나님께 구하였습니다. 기쁨이든 찬양이든 원망이든 모든 상황 속에서 솔직하게 하나님께 구하고 하나님과 교제할 것을 묵상합니다. 그 때에 하나님과의 관계가 회복되고 진정한 하나님의 크고 선하신 뜻을 발견하고 그 신실하신 약속을 믿으며 나아가게 될 것을 소망합니다.</p>]]></content><author><name>Hoechang Ryu</name></author><category term="QT" /><category term="QT" /><category term="Bible" /><summary type="html"><![CDATA[Moses tells Pharaoh to allow the Israelites to go out into the wilderness]]></summary></entry></feed>
