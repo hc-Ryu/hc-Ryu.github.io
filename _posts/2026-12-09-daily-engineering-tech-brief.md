@@ -5,9 +5,9 @@ show_date: true
 title: "Daily Engineering Tech Brief: Dec 9, 2026"
 permalink: /daily-engineering-tech-brief-2026-12-09.html
 date: 2026-12-09 06:00:00 +0900
-description: "SQD 고유값 솔버 벤치마크, LLM 에이전트 ADAPT-VQE, 중첩 시뮬레이션 CVaR 추정, 연성 시스템의 잔차 GP 대리모델, 수반 민감도 균질화를 정리한 글."
+description: "SQD 고유값 솔버 벤치마크, LLM 에이전트 ADAPT-VQE, 회로별 잡음의 비변분 편향, 유기 전지 소재 VQE, 중첩 시뮬레이션 CVaR 추정, 연성 시스템의 잔차 GP 대리모델, 수반 민감도 균질화를 정리한 글."
 img: posts/20260114/quantum-computing.jpg
-tags: [daily brief, quantum computing, sample-based quantum diagonalization, ADAPT-VQE, CVaR, nested simulation, Gaussian process, active learning, multidisciplinary analysis, adjoint sensitivity, finite element, homogenisation]
+tags: [daily brief, quantum computing, sample-based quantum diagonalization, ADAPT-VQE, VQE, noise inhomogeneity, electron affinity, CVaR, nested simulation, Gaussian process, active learning, multidisciplinary analysis, adjoint sensitivity, finite element, homogenisation]
 categories: [daily brief]
 author: Hoechang Ryu
 toc: yes
@@ -18,7 +18,9 @@ toc: yes
 
 오늘은 계산 비용이 실제로 어디에서 드는지를 따지는 논문이 많았다. 양자 쪽에서는 표본 기반 대각화의 고전 고유값 풀이 시간을 솔버별로 비교한 벤치마크와, ADAPT-VQE의 측정 낭비를 줄이려고 실행 중에 언어모델 에이전트를 부르는 시도를 골랐다. UQ 쪽은 시뮬레이션으로만 얻는 조건부 기댓값의 CVaR를 더 빠른 수렴률로 추정하는 방법이다.
 
-머신러닝에서는 연성 시스템의 잔차를 가우스 과정으로 배우는 대리모델을, CAE에서는 수반 해석 민감도가 유한차분보다 솔버 허용오차에 덜 흔들린다는 균질화 연구를 읽었다. 모두 arXiv 프리프린트라 심사 전이다. 연성 시스템 논문만 본문을 읽었고 나머지는 초록까지만 읽었다.
+머신러닝에서는 연성 시스템의 잔차를 가우스 과정으로 배우는 대리모델을, CAE에서는 수반 해석 민감도가 유한차분보다 솔버 허용오차에 덜 흔들린다는 균질화 연구를 읽었다. 저녁에 화학물리 목록을 다시 보다가 아침에 빠진 두 편을 더했다. 측정 그룹마다 잡음이 달라 에너지 추정값이 변분 하한 아래로 내려가는 문제를 다룬 논문과, 유기 전지 소재의 전자친화도를 VQE로 계산한 논문이다.
+
+모두 arXiv 프리프린트라 심사 전이다. 연성 시스템 논문만 본문을 읽었고 나머지는 초록까지만 읽었다. 잡음 편향 논문은 요청 한도 때문에 arXiv 초록 페이지를 열지 못해서 arXiv 목록과 2차 기사 요약으로만 봤다.
 
 ## 양자컴퓨팅 · 양자화학 {#quantum}
 
@@ -49,6 +51,34 @@ ADAPT-VQE는 회로를 키울 때마다 연산자 풀 전체의 기울기를 재
 비교 대상이 측정을 가장 많이 쓰는 기본형이라 절감률은 크게 나올 수밖에 없다. 규칙 기반 선별이나 일괄 추가 방식과 비교해야 에이전트의 몫을 알 수 있고, 초록에는 샷 잡음이 있는 경우나 모델 호출 비용 이야기가 없다. 내 쪽에서는 같은 절감 아이디어를 연산자 풀 선별에 쓸 수 있는지가 관심사다. 다만 gPCE에서는 구조나 매개변수가 조금 바뀔 때 에이전트가 다른 연산 순서를 고르면 응답면에 불연속이 생길 수 있다. 같은 입력에서 선택이 재현되는지부터 확인해야 한다.
 
 <small>중요도 중간 · 연구 관련성 중간 (연산자 풀 선별의 측정 비용, 무잡음 소분자, 초록 기준)</small>
+
+### 회로마다 다른 잡음이 에너지 추정을 변분 하한 아래로 끌어내리는 문제 {#non-variational-noise-bias}
+
+<small>Broderick, Hermes, Sung, Motta, Gagliardi 외 · arXiv:2612.06436 · v1, physics.chem-ph 목록 2026.12.07(교차게재) · <a href="https://doi.org/10.48550/arXiv.2612.06436">DOI</a> · <a href="https://arxiv.org/abs/2612.06436">원문</a></small>
+
+해밀토니안을 여러 측정 그룹으로 나누면 그룹마다 다른 회로를 돌리게 되고, 회로 길이와 큐비트 배치가 달라 잡음도 달라진다. 배경으로 적으면 그룹 k에서 실제로 준비된 잡음 상태를 ρ<sub>k</sub>라 할 때 추정 에너지는 아래와 같다. 논문 식이 아니라 내가 정리한 형태다.
+
+<p style="text-align:center">\[ 	ilde{E}=\sum_{k}\mathrm{Tr}ig(ho_k\hat{H}_kig),\qquad \hat{H}=\sum_{k}\hat{H}_k \]</p>
+
+모든 ρ<sub>k</sub>가 같은 ρ라면 추정값은 Tr(ρ<i>H</i>)이고 정확한 바닥 에너지 <i>E</i><sub>0</sub> 이상이다. 그룹마다 상태가 다르면 이 하한이 보장되지 않는다. 저자들은 가능한 편향의 최댓값을 잡음 불균일성의 척도로 정의하고, 잡음이 균일하면 0이 된다고 한다. 2차 기사 요약에 따르면 저자들은 잡음 모형과 초전도 프로세서에서 최대 72큐비트 회로로 물(27개 회로로 분할), 스틸벤, [4Fe-4S] 클러스터 모형을 다뤘다. 평균 잡음이 낮아도 회로 사이에서 고르지 않으면 바닥상태 아래 값이 나올 수 있고, 공격적인 회로 최적화나 일부 오차 완화 기법이 불균일성을 키울 수 있다고 한다. 구성 복원(configuration recovery)은 위쪽 편향을 더 키울 수 있지만 변분성을 되찾는다고 한다. arXiv 초록과 본문으로 수치와 조건을 확인하기 전까지는 이 정도로만 적어 둔다.
+
+HI-VQE는 양자 장치로 결정식만 뽑고 에너지는 부분공간에 투영한 해밀토니안을 고전적으로 대각화해 얻는다. 대각화를 정확히 한다면 부분공간 에너지는 정의상 <i>E</i><sub>0</sub> 위에 있으니, 이 논문은 그 구조가 왜 안전한지를 다른 쪽에서 보여 주는 셈이다. 문제는 VQE 에너지를 직접 gPCE로 전파할 때다. gPCE 표본점마다 분자 구조가 바뀌면 트랜스파일 결과와 그룹별 회로 길이가 달라지고, 그 불균일성이 입력에 따라 변하는 가짜 응답 성분이 되어 회귀로 구한 PCE 계수와 Sobol 지수에 섞인다. 표본점마다 그룹별 회로 깊이와 2큐비트 게이트 수를 함께 기록해 두는 일은 바로 할 수 있다.
+
+<small>중요도 높음 · 연구 관련성 높음 (측정 그룹별 잡음과 변분성, 구성 복원, arXiv 초록 미확인·2차 기사 기준)</small>
+
+### 유기 전지 소재의 전자친화도를 VQE로 계산할 때 활성공간만으로는 부족하다는 결과 {#battery-reduction-vqe}
+
+<small>Novak, Heitkämper, Tsevas 외 · arXiv:2612.07492 · 2026.12.04 제출(v1) · <a href="https://doi.org/10.48550/arXiv.2612.07492">DOI</a> · <a href="https://arxiv.org/abs/2612.07492">원문</a></small>
+
+벤조퀴논과 탄산에틸렌의 산화환원 상태별 전자구조를 저자들이 h-DCQC(hybrid digitized counterdiabatic quantum computing)라고 부르는 VQE 계열 안자츠로 계산하고, 전자친화도를 고전 기준값, 실험값과 비교했다. 배경으로 적으면 전자친화도는 중성과 음이온의 바닥 에너지 차이다. 일반적인 정의다.
+
+<p style="text-align:center">\[ \mathrm{EA}=E_{N}-E_{N+1} \]</p>
+
+초록에 따르면 탄산에틸렌은 전자 상관이 약하고, 벤조퀴논은 π 전자 비편재화 때문에 정적 상관이 강해 양자 알고리즘의 시험 사례로 까다롭다. 저자들은 활성 오비탈 선택, 오비탈 기저, 하드웨어 잡음의 영향을 따로 시험했고, 활성공간만으로는 정확한 예측이 안 되어 비활성 오비탈의 동적 상관을 장치에서 측정한 축약 밀도행렬로 더했다고 한다. h-DCQC가 흔한 VQE 변형보다 자원이 적게 든다는 것은 저자들의 주장이고, 초록에는 장치 이름도 수치도 없다. 초록과 목록 정보까지만 읽었고 보조 자료는 열지 않았다.
+
+에너지 차이로 정의되는 물성은 두 상태의 활성공간 오차가 서로 상쇄되는지가 관건이다. HI-VQE-gPCE에서 반응 에너지나 전자친화도를 응답으로 둘 때도 마찬가지다. 축약 밀도행렬을 장치에서 재면 측정 비용이 크게 늘 텐데(내 추정), 부분공간 대각화에서는 고유벡터에서 밀도행렬을 고전적으로 바로 얻으니 이 단계의 비용 구조가 다르다. 본문에서 활성공간과 오비탈 기저 선택의 영향을 어떻게 정량화했는지 보고 싶다.
+
+<small>중요도 중간 · 연구 관련성 중간 (활성공간 선택과 고전 후처리, 초록 기준, 자원 비교는 저자 보고)</small>
 
 ## UQ · 신뢰성 · 설계최적화 {#uq}
 
@@ -108,5 +138,7 @@ AK 계열 신뢰성 해석에 익숙한 도구를 연성 문제에 가져온 셈
 
 - SQD 솔버 벤치마크 본문에서 에너지가 일치하지 않은 백엔드와 부분공간, 솔버 선택 지침 확인
 - Agent-ADAPT-VQE의 보조 데이터로 측정 비용 환산 방식과 구조별 연산 순서 확인
+- 비변분 편향 논문의 arXiv 초록과 본문에서 편향 척도의 정의, 하드웨어 실험 조건, 구성 복원 비교 수치 확인
+- 전지 소재 VQE 논문의 보조 자료에서 활성공간 선택 기준과 축약 밀도행렬 측정 비용 확인
 - 잔차 GP 논문이 공개했다는 코드를 열어 보고, 교점 불확실성을 반영한 획득함수를 붙일 수 있는지 검토
 - 수반 균질화 논문의 심사 결과와 재료 매개변수 민감도로의 확장 여부
