@@ -57,3 +57,10 @@ _Jekyll 빌드는 파일명이 `_`로 시작하므로 이 파일은 사이트에
 - 이전 URL `daily-engineering-tech-brief.html`은 더 이상 생성되지 않습니다. 이 주소로 연결된 곳이 있다면 404가 됩니다.
 - excerpt가 이제 일반 텍스트이므로 목록에서 소제목이 평문으로 이어질 수 있습니다.
 - 변경 사항은 커밋하지 않은 상태입니다.
+
+## 2026-12-10 — 수식 안의 백슬래시 이스케이프가 제어문자로 바뀜
+
+- 증상: `_posts/2026-12-09-daily-engineering-tech-brief.md` 61행 수식에서 `\tilde`, `\big`, `\rho`가 각각 탭(0x09), 백스페이스(0x08), 캐리지 리턴(0x0D)과 나머지 글자로 저장되어 MathJax가 `ilde`, `ig(`, `ho_k`처럼 깨진 수식을 보여 줌. `file` 명령이 "with CR, LF line terminators, with overstriking"으로 표시.
+- 원인: 파일을 쓸 때 `\t`, `\b`, `\r`이 이스케이프 시퀀스로 해석되는 경로(따옴표 없는 heredoc이 아니라 이스케이프를 해석하는 문자열/도구)를 거침. 기존 규칙의 수식 문법 점검으로는 잡히지 않음.
+- 조치: 해당 줄을 `\tilde{E}=\sum_{k}\mathrm{Tr}\big(\rho_k\hat{H}_k\big)`로 바이트 단위 치환(파이썬 `newline=''`로 열어 CR이 줄바꿈으로 바뀌지 않게 함). 글을 쓸 때는 `<<'EOF'`처럼 따옴표 친 heredoc을 쓰고, 저장 후 `grep -cP "[\x00-\x08\x0b-\x1f]" 파일`이 0인지 확인한다.
+- 검증: 수정 후 제어문자 0개, `file` 출력에서 CR/overstriking 표시 사라짐. Jekyll 빌드는 실행하지 않음.
